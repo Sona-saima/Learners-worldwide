@@ -1,0 +1,50 @@
+/* CourseBox.css */
+.course-card {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+}
+
+.course-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.course-card .card-body {
+  padding: 0.8rem;
+}
+
+.course-card .card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.course-card .course-category {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 0.3rem;
+}
+
+.course-card .course-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ff4d4f;
+}
+
+@media (max-width: 768px) {
+  .course-card img {
+    height: 140px;
+  }
+}
+
+@media (max-width: 576px) {
+  .course-card img {
+    height: 120px;
+  }
+}
