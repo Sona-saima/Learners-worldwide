@@ -208,9 +208,9 @@ const SmartLearning = () => {
 
                     <div className='row'>
                         {/* Sidebar */}
-                        <div className='col-lg-3 mb-4'>
+                        <div className='col-12 col-lg-3 mb-4'>
                             <div 
-                                className='glass-effect rounded-4 p-4 sticky-top'
+                                className='glass-effect rounded-4 p-3 p-md-4 position-sticky'
                                 style={{
                                     background: isDarkMode ? 'rgba(30, 30, 30, 0.7)' : 'rgba(255, 255, 255, 0.7)',
                                     border: `1px solid ${isDarkMode ? '#374151' : '#e5e7eb'}`,
@@ -274,7 +274,7 @@ const SmartLearning = () => {
                         </div>
 
                         {/* Course Grid */}
-                        <div className='col-lg-9'>
+                        <div className='col-12 col-lg-9'>
                             {/* Sort and Results */}
                             <div className="d-flex justify-content-between align-items-center mb-4">
                                 <h5 className="mb-0" style={{ color: isDarkMode ? '#e0e0e0' : '#1f2937' }}>
@@ -295,9 +295,9 @@ const SmartLearning = () => {
                             </div>
 
                             {/* Course Cards */}
-                            <div className="row g-4">
+                            <div className="row g-3 g-md-4">
                                 {filteredCourses.map(course => (
-                                    <div key={course.id} className="col-lg-4 col-md-6">
+                                    <div key={course.id} className="col-12 col-sm-6 col-lg-4">
                                         <Card className="h-100 glass-effect course-card"
                                             style={{
                                                 background: isDarkMode ? 'rgba(30, 30, 30, 0.7)' : 'rgba(255, 255, 255, 0.7)',

@@ -141,23 +141,19 @@ const AIChatbot = ({ show, onHide }) => {
 
   return (
     <div 
-      className="position-fixed bottom-0 end-0 m-4"
+      className="position-fixed bottom-0 end-0 m-2 m-md-4"
       style={{ 
-        width: '400px', 
-        height: '600px', 
+        width: 'clamp(300px, 90vw, 400px)', 
+        height: 'clamp(400px, 80vh, 600px)', 
         zIndex: 1050,
-        boxShadow: isDarkMode 
-          ? '0 20px 60px rgba(0, 0, 0, 0.5)'
-          : '0 20px 60px rgba(0, 0, 0, 0.15)'
+        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)'
       }}
     >
       <Card 
         className="h-100 glass-effect"
         style={{
-          background: isDarkMode 
-            ? 'rgba(30, 30, 30, 0.95)' 
-            : 'rgba(255, 255, 255, 0.95)',
-          border: `1px solid ${isDarkMode ? '#374151' : '#e5e7eb'}`,
+          background: 'rgba(30, 30, 30, 0.95)',
+          border: '1px solid #374151',
           backdropFilter: 'blur(20px)',
           borderRadius: '20px'
         }}
@@ -165,53 +161,53 @@ const AIChatbot = ({ show, onHide }) => {
         <Card.Header 
           className="text-white d-flex justify-content-between align-items-center border-0"
           style={{
-            background: isDarkMode 
-              ? 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)'
-              : 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+            background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
             borderRadius: '20px 20px 0 0',
-            padding: '1rem'
+            padding: 'clamp(0.75rem, 2vw, 1rem)'
           }}
         >
-          <div className="d-flex align-items-center">
+          <div className="d-flex align-items-center flex-grow-1">
             <div 
-              className="me-3 d-flex align-items-center justify-content-center"
+              className="me-2 me-md-3 d-flex align-items-center justify-content-center"
               style={{
-                width: '40px',
-                height: '40px',
+                width: 'clamp(30px, 8vw, 40px)',
+                height: 'clamp(30px, 8vw, 40px)',
                 borderRadius: '50%',
                 background: 'rgba(255, 255, 255, 0.2)',
                 backdropFilter: 'blur(10px)'
               }}
             >
-              <i className="bi bi-robot" style={{ fontSize: '1.2rem' }}></i>
+              <i className="bi bi-robot" style={{ fontSize: 'clamp(1rem, 3vw, 1.2rem)' }}></i>
             </div>
-            <div>
-              <span className="fw-bold d-block">AI Doubt Solver</span>
-              <small className="opacity-75">Always here to help</small>
+            <div className="flex-grow-1 min-width-0">
+              <span className="fw-bold d-block" style={{ fontSize: 'clamp(0.9rem, 2.5vw, 1rem)' }}>AI Doubt Solver</span>
+              <small className="opacity-75 d-none d-sm-block" style={{ fontSize: 'clamp(0.7rem, 2vw, 0.8rem)' }}>Always here to help</small>
             </div>
             <Badge 
-              className="ms-3 animate-glow"
+              className="ms-2 animate-glow d-none d-md-flex align-items-center"
               style={{
                 background: '#10b981',
-                border: 'none'
+                border: 'none',
+                fontSize: '0.7rem'
               }}
             >
-              <i className="bi bi-circle-fill me-1" style={{ fontSize: '8px' }}></i>
+              <i className="bi bi-circle-fill me-1" style={{ fontSize: '6px' }}></i>
               Online
             </Badge>
           </div>
-          <div>
+          <div className="d-flex gap-1 gap-md-2">
             <Button 
               variant="outline-light" 
               size="sm" 
               onClick={clearChat}
-              className="me-2 rounded-circle"
+              className="rounded-circle d-none d-sm-flex align-items-center justify-content-center"
               title="Clear Chat"
               style={{
-                width: '35px',
-                height: '35px',
+                width: 'clamp(28px, 7vw, 35px)',
+                height: 'clamp(28px, 7vw, 35px)',
                 border: '1px solid rgba(255, 255, 255, 0.3)',
-                background: 'rgba(255, 255, 255, 0.1)'
+                background: 'rgba(255, 255, 255, 0.1)',
+                fontSize: 'clamp(0.7rem, 2vw, 0.8rem)'
               }}
             >
               <i className="bi bi-arrow-clockwise"></i>
@@ -221,12 +217,13 @@ const AIChatbot = ({ show, onHide }) => {
               size="sm" 
               onClick={onHide}
               title="Close Chat"
-              className="rounded-circle"
+              className="rounded-circle d-flex align-items-center justify-content-center"
               style={{
-                width: '35px',
-                height: '35px',
+                width: 'clamp(28px, 7vw, 35px)',
+                height: 'clamp(28px, 7vw, 35px)',
                 border: '1px solid rgba(255, 255, 255, 0.3)',
-                background: 'rgba(255, 255, 255, 0.1)'
+                background: 'rgba(255, 255, 255, 0.1)',
+                fontSize: 'clamp(0.7rem, 2vw, 0.8rem)'
               }}
             >
               <i className="bi bi-x-lg"></i>
@@ -239,8 +236,8 @@ const AIChatbot = ({ show, onHide }) => {
           style={{ height: 'calc(100% - 120px)' }}
         >
           <div 
-            className="flex-grow-1 p-3 overflow-auto"
-            style={{ maxHeight: '400px' }}
+            className="flex-grow-1 p-2 p-md-3 overflow-auto"
+            style={{ maxHeight: '100%' }}
           >
             {messages.map((message) => (
               <div
@@ -248,19 +245,25 @@ const AIChatbot = ({ show, onHide }) => {
                 className={`mb-3 d-flex ${message.sender === 'user' ? 'justify-content-end' : 'justify-content-start'}`}
               >
                 <div
-                  className={`p-2 rounded-3 max-width-75 ${
+                  className={`p-2 p-md-3 rounded-3 ${
                     message.sender === 'user'
-                      ? 'bg-primary text-white'
-                      : 'bg-light text-dark border'
+                      ? 'text-white'
+                      : 'text-white border'
                   }`}
-                  style={{ maxWidth: '75%' }}
+                  style={{ 
+                    maxWidth: '85%',
+                    background: message.sender === 'user'
+                      ? 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)'
+                      : 'rgba(55, 65, 81, 0.8)',
+                    border: message.sender === 'bot' ? '1px solid #4b5563' : 'none',
+                    fontSize: 'clamp(0.8rem, 2.2vw, 0.9rem)',
+                    lineHeight: '1.4'
+                  }}
                 >
-                  <div className="small">{message.text}</div>
+                  <div>{message.text}</div>
                   <div 
-                    className={`text-end mt-1 ${
-                      message.sender === 'user' ? 'text-white-50' : 'text-muted'
-                    }`}
-                    style={{ fontSize: '0.7rem' }}
+                    className="text-end mt-1 opacity-75"
+                    style={{ fontSize: 'clamp(0.6rem, 1.8vw, 0.7rem)' }}
                   >
                     {message.timestamp.toLocaleTimeString([], { 
                       hour: '2-digit', 
@@ -273,13 +276,20 @@ const AIChatbot = ({ show, onHide }) => {
             
             {isTyping && (
               <div className="mb-3 d-flex justify-content-start">
-                <div className="bg-light text-dark border p-2 rounded-3">
+                <div 
+                  className="p-2 p-md-3 rounded-3 border"
+                  style={{
+                    background: 'rgba(55, 65, 81, 0.8)',
+                    border: '1px solid #4b5563',
+                    color: 'white'
+                  }}
+                >
                   <div className="typing-indicator">
                     <span></span>
                     <span></span>
                     <span></span>
                   </div>
-                  <small className="text-muted">AI is typing...</small>
+                  <small className="opacity-75" style={{ fontSize: 'clamp(0.6rem, 1.8vw, 0.7rem)' }}>AI is typing...</small>
                 </div>
               </div>
             )}
@@ -287,7 +297,10 @@ const AIChatbot = ({ show, onHide }) => {
           </div>
         </Card.Body>
         
-        <Card.Footer className="p-2">
+        <Card.Footer 
+          className="p-2 p-md-3 border-0"
+          style={{ background: 'rgba(55, 65, 81, 0.3)' }}
+        >
           <Form onSubmit={handleSendMessage}>
             <div className="d-flex gap-2">
               <Form.Control
@@ -296,11 +309,27 @@ const AIChatbot = ({ show, onHide }) => {
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 disabled={isTyping}
+                className="rounded-pill"
+                style={{
+                  backgroundColor: 'rgba(55, 65, 81, 0.8)',
+                  border: '1px solid #4b5563',
+                  color: '#e0e0e0',
+                  fontSize: 'clamp(0.8rem, 2.2vw, 0.9rem)',
+                  padding: 'clamp(8px, 2vw, 12px) clamp(12px, 3vw, 16px)'
+                }}
               />
               <Button 
                 type="submit" 
-                variant="primary"
                 disabled={!inputMessage.trim() || isTyping}
+                className="rounded-circle d-flex align-items-center justify-content-center"
+                style={{
+                  background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                  border: 'none',
+                  color: 'white',
+                  width: 'clamp(35px, 9vw, 45px)',
+                  height: 'clamp(35px, 9vw, 45px)',
+                  fontSize: 'clamp(0.8rem, 2.2vw, 1rem)'
+                }}
               >
                 <i className="bi bi-send"></i>
               </Button>
@@ -317,9 +346,9 @@ const AIChatbot = ({ show, onHide }) => {
         }
         
         .typing-indicator span {
-          height: 8px;
-          width: 8px;
-          background-color: #999;
+          height: 6px;
+          width: 6px;
+          background-color: #9ca3af;
           border-radius: 50%;
           display: inline-block;
           animation: typing 1.4s infinite ease-in-out;
@@ -341,6 +370,13 @@ const AIChatbot = ({ show, onHide }) => {
           40% {
             transform: scale(1);
             opacity: 1;
+          }
+        }
+        
+        @media (max-width: 576px) {
+          .typing-indicator span {
+            height: 5px;
+            width: 5px;
           }
         }
       `}</style>

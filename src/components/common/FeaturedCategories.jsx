@@ -196,28 +196,24 @@ const FeaturedCategories = () => {
 
             {/* AI Doubt Solver Chatbot Button */}
             <div
-                className='position-fixed bottom-0 end-0 m-4'
+                className='position-fixed bottom-0 end-0 m-2 m-md-4'
                 style={{ zIndex: 1000 }}
             >
                 <button
-                    className='btn rounded-circle p-3 shadow-glow-hover animate-float'
+                    className='btn rounded-circle p-2 p-md-3 shadow-glow-hover animate-float'
                     onClick={() => setShowChatbot(!showChatbot)}
                     style={{ 
-                        width: '70px', 
-                        height: '70px',
-                        background: isDarkMode 
-                            ? 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)'
-                            : 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+                        width: 'clamp(50px, 12vw, 70px)', 
+                        height: 'clamp(50px, 12vw, 70px)',
+                        background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
                         border: 'none',
                         color: 'white',
-                        fontSize: '1.5rem',
-                        boxShadow: isDarkMode 
-                            ? '0 0 30px rgba(99, 102, 241, 0.4)'
-                            : '0 0 30px rgba(59, 130, 246, 0.3)',
+                        fontSize: 'clamp(1.2rem, 4vw, 1.5rem)',
+                        boxShadow: '0 0 30px rgba(99, 102, 241, 0.4)',
                         transition: 'all 0.3s ease'
                     }}
                 >
-                    <i className='bi bi-robot'></i>
+                    <i className={`bi bi-${showChatbot ? 'x-lg' : 'robot'}`}></i>
                 </button>
             </div>
 
@@ -262,9 +258,13 @@ const FeaturedCategories = () => {
                 
                 .btn:hover {
                     transform: translateY(-3px) scale(1.05);
-                    box-shadow: ${isDarkMode 
-                        ? '0 0 40px rgba(99, 102, 241, 0.6)' 
-                        : '0 0 40px rgba(59, 130, 246, 0.4)'} !important;
+                    box-shadow: 0 0 40px rgba(99, 102, 241, 0.6) !important;
+                }
+                
+                @media (max-width: 768px) {
+                    .btn:hover {
+                        transform: translateY(-2px) scale(1.02);
+                    }
                 }
             `}</style>
         </>

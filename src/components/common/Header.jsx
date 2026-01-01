@@ -28,18 +28,20 @@ const Header = () => {
                 <Container>
                     <Navbar.Brand 
                       href="/"
-                      className="text-gradient fw-bold fs-3"
+                      className="text-gradient fw-bold"
                       style={{
                         background: isDarkMode 
                           ? 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)'
                           : 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text'
+                        backgroundClip: 'text',
+                        fontSize: 'clamp(1.2rem, 4vw, 1.8rem)'
                       }}
                     >
                       <i className="bi bi-mortarboard-fill me-2"></i>
-                      Smart Learning
+                      <span className="d-none d-sm-inline">Smart Learning</span>
+                      <span className="d-inline d-sm-none">Smart</span>
                     </Navbar.Brand>
                     
                     <Navbar.Toggle 
@@ -54,56 +56,62 @@ const Header = () => {
                       <Nav className="me-auto my-2 my-lg-0" navbarScroll>
                         <Nav.Link 
                           href="/courses" 
-                          className="fw-medium px-3 mx-1 rounded-pill nav-link-custom"
+                          className="fw-medium px-2 px-md-3 mx-1 rounded-pill nav-link-custom"
                           style={{
                             color: isDarkMode ? '#e0e0e0' : '#1f2937',
-                            transition: 'all 0.3s ease'
+                            transition: 'all 0.3s ease',
+                            fontSize: '0.9rem'
                           }}
                         >
-                          <i className="bi bi-collection-play me-2"></i>
-                          All Courses
+                          <i className="bi bi-collection-play me-1 me-md-2"></i>
+                          <span className="d-none d-md-inline">All Courses</span>
+                          <span className="d-inline d-md-none">Courses</span>
                         </Nav.Link>
                         
                         <Nav.Link 
                           href="/smart-learning" 
-                          className="fw-medium px-3 mx-1 rounded-pill nav-link-custom"
+                          className="fw-medium px-2 px-md-3 mx-1 rounded-pill nav-link-custom"
                           style={{
                             color: isDarkMode ? '#e0e0e0' : '#1f2937',
-                            transition: 'all 0.3s ease'
+                            transition: 'all 0.3s ease',
+                            fontSize: '0.9rem'
                           }}
                         >
-                          <i className="bi bi-cpu me-2"></i>
-                          Smart Learning
+                          <i className="bi bi-cpu me-1 me-md-2"></i>
+                          <span className="d-none d-md-inline">Smart Learning</span>
+                          <span className="d-inline d-md-none">Smart</span>
                         </Nav.Link>
                         
                         <Nav.Link 
                           href="/notes" 
-                          className="fw-medium px-3 mx-1 rounded-pill nav-link-custom"
+                          className="fw-medium px-2 px-md-3 mx-1 rounded-pill nav-link-custom"
                           style={{
                             color: isDarkMode ? '#e0e0e0' : '#1f2937',
-                            transition: 'all 0.3s ease'
+                            transition: 'all 0.3s ease',
+                            fontSize: '0.9rem'
                           }}
                         >
-                          <i className="bi bi-journal-text me-2"></i>
+                          <i className="bi bi-journal-text me-1 me-md-2"></i>
                           Notes
                         </Nav.Link>
                         
                         <Nav.Link 
                           href="/about" 
-                          className="fw-medium px-3 mx-1 rounded-pill nav-link-custom"
+                          className="fw-medium px-2 px-md-3 mx-1 rounded-pill nav-link-custom"
                           style={{
                             color: isDarkMode ? '#e0e0e0' : '#1f2937',
-                            transition: 'all 0.3s ease'
+                            transition: 'all 0.3s ease',
+                            fontSize: '0.9rem'
                           }}
                         >
-                          <i className="bi bi-info-circle me-2"></i>
+                          <i className="bi bi-info-circle me-1 me-md-2"></i>
                           About
                         </Nav.Link>
                       </Nav>
                       
-                      <div className="d-flex gap-2 align-items-center">
-                        <Form className="d-flex me-3">
-                          <div className="position-relative">
+                      <div className="d-flex flex-column flex-lg-row gap-2 align-items-stretch align-items-lg-center w-100 w-lg-auto">
+                        <Form className="d-flex order-2 order-lg-1 mb-2 mb-lg-0 me-lg-3">
+                          <div className="position-relative w-100">
                             <Form.Control
                               type="search"
                               placeholder="Search courses..."
@@ -113,7 +121,8 @@ const Header = () => {
                                 border: `1px solid ${isDarkMode ? '#4b5563' : '#d1d5db'}`,
                                 color: isDarkMode ? '#e0e0e0' : '#1f2937',
                                 backdropFilter: 'blur(5px)',
-                                minWidth: '250px'
+                                minWidth: '200px',
+                                width: '100%'
                               }}
                             />
                             <i 
@@ -126,25 +135,26 @@ const Header = () => {
                           </div>
                         </Form>
                         
-                        <div className="d-flex gap-2">
+                        <div className="d-flex gap-2 order-1 order-lg-2">
                           <Button
                             href='/login' 
                             variant="outline-primary"
-                            className="rounded-pill px-4 fw-medium"
+                            className="rounded-pill px-3 px-md-4 fw-medium flex-fill flex-lg-grow-0"
                             style={{
                               borderColor: isDarkMode ? '#6366f1' : '#3b82f6',
                               color: isDarkMode ? '#6366f1' : '#3b82f6',
                               backgroundColor: 'transparent',
-                              transition: 'all 0.3s ease'
+                              transition: 'all 0.3s ease',
+                              fontSize: '0.9rem'
                             }}
                           >
-                            <i className="bi bi-box-arrow-in-right me-2"></i>
+                            <i className="bi bi-box-arrow-in-right me-1 me-md-2"></i>
                             Login
                           </Button>
                           
                           <Button
                             href='/register' 
-                            className="btn-primary rounded-pill px-4 fw-medium shadow-glow-hover"
+                            className="btn-primary rounded-pill px-3 px-md-4 fw-medium shadow-glow-hover flex-fill flex-lg-grow-0"
                             style={{
                               background: isDarkMode 
                                 ? 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)'
@@ -153,10 +163,11 @@ const Header = () => {
                               boxShadow: isDarkMode 
                                 ? '0 0 20px rgba(99, 102, 241, 0.3)'
                                 : '0 0 20px rgba(59, 130, 246, 0.2)',
-                              transition: 'all 0.3s ease'
+                              transition: 'all 0.3s ease',
+                              fontSize: '0.9rem'
                             }}
                           >
-                            <i className="bi bi-person-plus me-2"></i>
+                            <i className="bi bi-person-plus me-1 me-md-2"></i>
                             Sign Up
                           </Button>
                         </div>

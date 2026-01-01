@@ -181,9 +181,9 @@ const FeaturedCourses = () => {
                     </p>
                 </div>
                 
-                <div className="row g-4">
+                <div className="row g-3 g-md-4">
                     {courses.map((course, index) => (
-                        <div key={index} className="col-lg-3 col-md-6">
+                        <div key={index} className="col-12 col-sm-6 col-lg-3">
                             <div 
                                 className="course-card glass-effect h-100 rounded-4 overflow-hidden position-relative"
                                 style={{
@@ -203,7 +203,7 @@ const FeaturedCourses = () => {
                                 <div 
                                     className="course-image position-relative"
                                     style={{
-                                        height: '200px',
+                                        height: 'clamp(180px, 25vw, 200px)',
                                         overflow: 'hidden'
                                     }}
                                 >
@@ -301,7 +301,7 @@ const FeaturedCourses = () => {
                                 </div>
                                 
                                 {/* Course Content */}
-                                <div className="p-4">
+                                <div className="p-3 p-md-4">
                                     {/* Category */}
                                     <div className="mb-2">
                                         <span 
@@ -392,19 +392,20 @@ const FeaturedCourses = () => {
                                         </div>
                                         
                                         {/* Action Buttons */}
-                                        <div className="d-flex gap-2">
+                                        <div className="d-flex flex-column flex-sm-row gap-2">
                                             <a
                                                 href={course.youtubeLink}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="btn btn-sm rounded-pill px-3 flex-fill"
+                                                className="btn btn-sm rounded-pill px-3 flex-fill text-center"
                                                 style={{
                                                     background: '#ff0000',
                                                     border: 'none',
                                                     color: 'white',
-                                                    fontSize: '12px',
+                                                    fontSize: 'clamp(11px, 2.5vw, 12px)',
                                                     fontWeight: '600',
-                                                    textDecoration: 'none'
+                                                    textDecoration: 'none',
+                                                    padding: '8px 12px'
                                                 }}
                                             >
                                                 <i className="bi bi-youtube me-1"></i>
@@ -418,8 +419,9 @@ const FeaturedCourses = () => {
                                                         : 'linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%)',
                                                     border: 'none',
                                                     color: 'white',
-                                                    fontSize: '12px',
-                                                    fontWeight: '600'
+                                                    fontSize: 'clamp(11px, 2.5vw, 12px)',
+                                                    fontWeight: '600',
+                                                    padding: '8px 12px'
                                                 }}
                                             >
                                                 Enroll

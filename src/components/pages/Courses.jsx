@@ -28,7 +28,7 @@ const Courses = () => {
             duration: '40 hours',
             instructor: 'John Smith',
             image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=250&fit=crop',
-            youtubeLink: 'https://www.youtube.com/watch?v=UB1O30fR-EE',
+            youtubeLink: 'https://www.youtube.com/watch?v=kkOuRJ69BRY',
             bestseller: true
         },
         {
@@ -44,7 +44,7 @@ const Courses = () => {
             duration: '35 hours',
             instructor: 'Sarah Johnson',
             image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop',
-            youtubeLink: 'https://www.youtube.com/watch?v=Ke90Tje7VS0',
+            youtubeLink: 'https://www.youtube.com/watch?v=Xe8CkYZvCig',
             bestseller: true
         },
         {
@@ -76,7 +76,7 @@ const Courses = () => {
             duration: '45 hours',
             instructor: 'Emma Davis',
             image: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=250&fit=crop',
-            youtubeLink: 'https://www.youtube.com/watch?v=JxzZxdht-XY',
+            youtubeLink: 'https://www.youtube.com/watch?v=HVjjoMvutj4',
             bestseller: false
         },
         {
@@ -92,7 +92,7 @@ const Courses = () => {
             duration: '38 hours',
             instructor: 'Alex Chen',
             image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=250&fit=crop',
-            youtubeLink: 'https://www.youtube.com/watch?v=0-S5a0eXPoc',
+            youtubeLink: 'https://www.youtube.com/watch?v=131nC-qsjJg&list=PLUhfM8afLE_Pzvqz-zXu53ZTVFO_MBs-P',
             bestseller: true
         },
         {
@@ -108,7 +108,7 @@ const Courses = () => {
             duration: '30 hours',
             instructor: 'Lisa Rodriguez',
             image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop',
-            youtubeLink: 'https://www.youtube.com/watch?v=nU-IIXBWlS4',
+            youtubeLink: 'https://www.youtube.com/watch?v=kunkYTKFNtI',
             bestseller: false
         }
     ]
@@ -210,9 +210,9 @@ const Courses = () => {
 
                     <div className='row'>
                         {/* Sidebar */}
-                        <div className='col-lg-3 mb-4'>
+                        <div className='col-12 col-lg-3 mb-4'>
                             <div
-                                className='glass-effect rounded-4 p-4 sticky-top'
+                                className='glass-effect rounded-4 p-3 p-md-4 position-sticky'
                                 style={{
                                     background: isDarkMode ? 'rgba(30, 30, 30, 0.7)' : 'rgba(255, 255, 255, 0.7)',
                                     border: `1px solid ${isDarkMode ? '#374151' : '#e5e7eb'}`,
@@ -276,7 +276,7 @@ const Courses = () => {
                         </div>
 
                         {/* Course Grid */}
-                        <div className='col-lg-9'>
+                        <div className='col-12 col-lg-9'>
                             {/* Sort and Results */}
                             <div className="d-flex justify-content-between align-items-center mb-4">
                                 <h5 className="mb-0" style={{ color: isDarkMode ? '#e0e0e0' : '#1f2937' }}>
@@ -297,9 +297,9 @@ const Courses = () => {
                             </div>
 
                             {/* Course Cards */}
-                            <div className="row g-4">
+                            <div className="row g-3 g-md-4">
                                 {filteredCourses.map(course => (
-                                    <div key={course.id} className="col-lg-4 col-md-6">
+                                    <div key={course.id} className="col-12 col-sm-6 col-lg-4">
                                         <Card className="h-100 glass-effect course-card"
                                             style={{
                                                 background: isDarkMode ? 'rgba(30, 30, 30, 0.7)' : 'rgba(255, 255, 255, 0.7)',

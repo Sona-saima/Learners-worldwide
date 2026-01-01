@@ -22,9 +22,9 @@ const Register = () => {
         >
             <div className='container'>
                 <div className='row justify-content-center'>
-                    <div className='col-md-6 col-lg-4'>
+                    <div className='col-11 col-sm-8 col-md-6 col-lg-4'>
                         <div 
-                            className='glass-effect rounded-4 p-5 shadow-lg'
+                            className='glass-effect rounded-4 p-4 p-md-5 shadow-lg'
                             style={{
                                 background: isDarkMode 
                                     ? 'rgba(30, 30, 30, 0.8)' 
